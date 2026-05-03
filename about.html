@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - New Adarsh English Medium School{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner" {% if banner and banner.background_image %}style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');"{% endif %}>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h1 class="display-4 fw-bold text-white">About Us</h1>
+        <p class="lead text-white">Know More About Our School</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6 mb-4">
+            {% if school_info and school_info.logo %}
+                <img src="{{ url_for('serve_upload', filepath='logos/' + school_info.logo) }}" alt="School Logo" class="img-fluid rounded shadow">
+            {% else %}
+                <div class="card shadow glass-card">
+                    <div class="card-body text-center p-5">
+                        <i class="fas fa-school fa-5x text-primary mb-3"></i>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6 mb-4">
+            <h2 class="mb-3">Our School</h2>
+            <p class="text-muted">{{ school_info.organization if school_info else 'Jhulelal Sindhi Education Society' }}</p>
+            {% if school_info and school_info.about_text %}
+                <p>{{ school_info.about_text }}</p>
+            {% else %}
+                <p>New Adarsh English Medium School is dedicated to providing quality education and fostering holistic development of students.</p>
+            {% endif %}
+            <div class="row mt-4">
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle text-success fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Quality Education</h5>
+                            <p class="text-muted small">World-class curriculum</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle text-success fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Experienced Staff</h5>
+                            <p class="text-muted small">Expert educators</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle text-success fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Modern Facilities</h5>
+                            <p class="text-muted small">Latest technology</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle text-success fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Student Success</h5>
+                            <p class="text-muted small">Excellence achieved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Quick Info -->
+    <div class="row text-center mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 glass-card">
+                <div class="card-body">
+                    <i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i>
+                    <h5>Location</h5>
+                    <p class="text-muted">{{ school_info.address if school_info else 'Jalgaon, Maharashtra' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 glass-card">
+                <div class="card-body">
+                    <i class="fas fa-phone fa-3x text-success mb-3"></i>
+                    <h5>Phone</h5>
+                    <p class="text-muted">{{ school_info.phone if school_info else '+91-XXXXXXXXXX' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 glass-card">
+                <div class="card-body">
+                    <i class="fas fa-envelope fa-3x text-info mb-3"></i>
+                    <h5>Email</h5>
+                    <p class="text-muted">{{ school_info.email if school_info else 'info@adarshschool.edu.in' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h3 class="mb-3">Our Journey</h3>
+            <p>We have been serving the community with dedication and excellence since our establishment. Our commitment to quality education has made us one of the leading institutions in the region.</p>
+        </div>
+        <div class="col-md-6 mb-4">
+            <h3 class="mb-3">Established</h3>
+            <p class="text-muted">Year: {{ school_info.established_year if school_info and school_info.established_year else 'YYYY' }}</p>
+            <p>Visit us and experience the difference quality education can make in your child's life.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

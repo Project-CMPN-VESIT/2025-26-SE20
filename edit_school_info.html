@@ -1,0 +1,97 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Edit School Info - Admin Panel{% endblock %}
+
+{% block admin_content %}
+<h2 class="mb-4">School Information</h2>
+
+<div class="card shadow border-0">
+    <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="school_name" class="form-label">School Name</label>
+                    <input type="text" class="form-control" id="school_name" name="school_name" value="{{ school_info.school_name or '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="tagline" class="form-label">Tagline</label>
+                    <input type="text" class="form-control" id="tagline" name="tagline" value="{{ school_info.tagline or '' }}">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="principal_name" class="form-label">Principal Name</label>
+                    <input type="text" class="form-control" id="principal_name" name="principal_name" value="{{ school_info.principal_name or '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="established_year" class="form-label">Established Year</label>
+                    <input type="text" class="form-control" id="established_year" name="established_year" value="{{ school_info.established_year or '' }}">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea class="form-control" id="address" name="address" rows="3">{{ school_info.address or '' }}</textarea>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ school_info.email or '' }}">
+                    <label for="phone" class="form-label mt-3">Phone</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ school_info.phone or '' }}">
+                    <label for="website" class="form-label mt-3">Website</label>
+                    <input type="text" class="form-control" id="website" name="website" value="{{ school_info.website or '' }}">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="about_text" class="form-label">About School</label>
+                <textarea class="form-control" id="about_text" name="about_text" rows="4">{{ school_info.about_text or '' }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="mission" class="form-label">Mission</label>
+                <textarea class="form-control" id="mission" name="mission" rows="4">{{ school_info.mission or '' }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="vision" class="form-label">Vision</label>
+                <textarea class="form-control" id="vision" name="vision" rows="4">{{ school_info.vision or '' }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="principal_message" class="form-label">Principal's Message</label>
+                <textarea class="form-control" id="principal_message" name="principal_message" rows="5">{{ school_info.principal_message or '' }}</textarea>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="logo" class="form-label">Logo (image)</label>
+                    {% if school_info and school_info.logo %}
+                        <div class="mb-2">
+                            <img src="{{ url_for('serve_upload', filepath='logos/' + school_info.logo) }}" alt="Logo" style="max-width: 100px; height: auto;">
+                        </div>
+                    {% endif %}
+                    <input type="file" class="form-control" id="logo" name="logo" accept="image/*">
+                </div>
+                <div class="col-md-6">
+                    <label for="principal_photo" class="form-label">Principal Photo</label>
+                    {% if school_info and school_info.principal_photo %}
+                        <div class="mb-2">
+                            <img src="{{ url_for('serve_upload', filepath='staff/' + school_info.principal_photo) }}" alt="Principal" style="max-width: 100px; height: auto;">
+                        </div>
+                    {% endif %}
+                    <input type="file" class="form-control" id="principal_photo" name="principal_photo" accept="image/*">
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

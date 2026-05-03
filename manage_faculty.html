@@ -1,0 +1,126 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Faculty - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-chalkboard-user"></i> Manage Faculty</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#facultyModal">
+            <i class="fas fa-plus"></i> Add Faculty Member
+        </button>
+    </div>
+
+    <!-- Faculty Table -->
+    {% if faculty %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Standard/Class</th>
+                    <th>Qualification</th>
+                    <th>Photo</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in faculty %}
+                <tr>
+                    <td><strong>{{ member.name }}</strong></td>
+                    <td>{{ member.standard }}</td>
+                    <td>{{ member.qualification or '-' }}</td>
+                    <td>
+                        {% if member.photo_filename %}
+                        <img src="{{ url_for('serve_upload', filepath='staff/' + member.photo_filename) }}" alt="{{ member.name }}" style="height: 40px; width: 40px; border-radius: 4px; object-fit: cover;">
+                        {% else %}
+                        <span class="text-muted">-</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="editFaculty('{{ member.id }}', '{{ member.name|replace("'", "\\'") }}', '{{ member.standard|replace("'", "\\'") }}', '{{ member.qualification|replace("'", "\\'") or '' }}')" data-bs-toggle="modal" data-bs-target="#facultyModal">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <form method="POST" action="/admin/faculty/{{ member.id }}/delete" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">No faculty members added yet. Click "Add Faculty Member" to add.</div>
+    {% endif %}
+</div>
+
+<!-- Faculty Modal -->
+<div class="modal fade" id="facultyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add Faculty Member</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" name="action" id="action" value="add">
+                    <input type="hidden" name="faculty_id" id="faculty_id" value="">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name *</label>
+                        <input type="text" class="form-control" name="name" id="name" placeholder="Faculty member name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="standard" class="form-label">Standard/Class Teaching *</label>
+                        <input type="text" class="form-control" name="standard" id="standard" placeholder="e.g., Std 5, Pre-Primary" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="qualification" class="form-label">Qualification (Optional)</label>
+                        <input type="text" class="form-control" name="qualification" id="qualification" placeholder="e.g., B.Ed, M.A.">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="photo" class="form-label">Photo (Optional - PNG, JPG, GIF, WebP)</label>
+                        <input type="file" class="form-control" name="photo" id="photo" accept="image/*">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Faculty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function editFaculty(id, name, standard, qualification) {
+    document.getElementById('action').value = 'edit';
+    document.getElementById('faculty_id').value = id;
+    document.getElementById('name').value = name;
+    document.getElementById('standard').value = standard;
+    document.getElementById('qualification').value = qualification;
+    document.getElementById('photo').value = '';
+    document.getElementById('modalTitle').textContent = 'Edit Faculty Member';
+}
+
+// Reset form when modal is opened for adding
+document.getElementById('facultyModal').addEventListener('show.bs.modal', function (e) {
+    if (!e.relatedTarget || !e.relatedTarget.onclick) {
+        document.getElementById('action').value = 'add';
+        document.getElementById('faculty_id').value = '';
+        document.getElementById('name').value = '';
+        document.getElementById('standard').value = '';
+        document.getElementById('qualification').value = '';
+        document.getElementById('photo').value = '';
+        document.getElementById('modalTitle').textContent = 'Add Faculty Member';
+    }
+});
+</script>
+{% endblock %}

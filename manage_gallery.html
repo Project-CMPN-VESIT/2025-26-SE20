@@ -1,0 +1,104 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Gallery - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-images"></i> Manage Gallery</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryModal">
+            <i class="fas fa-plus"></i> Add Image
+        </button>
+    </div>
+
+    <!-- Gallery Images -->
+    {% if images %}
+    <div class="row g-4">
+        {% for image in images %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <img src="{{ url_for('serve_upload', filepath='gallery/' + image.image_filename) }}" class="card-img-top" alt="{{ image.title or 'Image' }}" style="height: 250px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ image.title or 'Untitled' }}</h5>
+                    <p class="card-text text-muted small">{{ image.description[:80] if image.description else 'No description' }}{% if image.description and image.description|length > 80 %}...{% endif %}</p>
+                </div>
+                <div class="card-footer bg-light">
+                    <button class="btn btn-sm btn-warning" onclick="editImage('{{ image.id }}', '{{ image.title or '' }}', '{{ image.description or ''|replace("'", "\\'") }}')" data-bs-toggle="modal" data-bs-target="#galleryModal">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <form method="POST" action="/admin/gallery/{{ image.id }}/delete" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">No gallery images added yet. Click "Add Image" to upload.</div>
+    {% endif %}
+</div>
+
+<!-- Gallery Image Modal -->
+<div class="modal fade" id="galleryModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" name="action" id="action" value="add">
+                    <input type="hidden" name="image_id" id="image_id" value="">
+
+                    <div class="mb-3">
+                        <label for="image_file" class="form-label">Image File (PNG, JPG, GIF, WebP) *</label>
+                        <input type="file" class="form-control" name="image_file" id="image_file" accept="image/*">
+                        <small class="text-muted">Required only when adding new image</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title (Optional)</label>
+                        <input type="text" class="form-control" name="title" id="title" placeholder="Image title">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description (Optional)</label>
+                        <textarea class="form-control" name="description" id="description" rows="3" placeholder="Image description"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Image</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function editImage(id, title, description) {
+    document.getElementById('action').value = 'edit';
+    document.getElementById('image_id').value = id;
+    document.getElementById('title').value = title;
+    document.getElementById('description').value = description;
+    document.getElementById('image_file').value = '';
+    document.getElementById('modalTitle').textContent = 'Edit Image';
+}
+
+// Reset form when modal is opened for adding
+document.getElementById('galleryModal').addEventListener('show.bs.modal', function (e) {
+    if (!e.relatedTarget || !e.relatedTarget.onclick) {
+        document.getElementById('action').value = 'add';
+        document.getElementById('image_id').value = '';
+        document.getElementById('image_file').value = '';
+        document.getElementById('title').value = '';
+        document.getElementById('description').value = '';
+        document.getElementById('modalTitle').textContent = 'Add Image';
+    }
+});
+</script>
+{% endblock %}

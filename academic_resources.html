@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Resources - {{ school_info.school_name }}{% endblock %}
+
+{% block content %}
+<!-- Page Banner -->
+{% if banner and banner.background_image %}
+<div class="page-banner" style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');">
+    <div class="page-banner-overlay"></div>
+    <h1 class="page-banner-title">{{ banner.overlay_title or 'Academic Resources' }}</h1>
+</div>
+{% else %}
+<div class="page-header bg-primary text-white py-5">
+    <div class="container">
+        <h1 class="m-0">Academic Resources</h1>
+    </div>
+</div>
+{% endif %}
+
+<!-- Resources Content -->
+<div class="container py-5">
+    <section>
+        <h2 class="mb-4 text-primary">Study Materials by Class</h2>
+        
+        <ul class="nav nav-tabs mb-4" id="classTab" role="tablist">
+            {% for class_name in classes %}
+            <li class="nav-item" role="presentation">
+                <button class="nav-link {% if loop.first %}active{% endif %}" id="{{ class_name|replace(' ', '_') }}-tab" data-bs-toggle="tab" data-bs-target="#{{ class_name|replace(' ', '_') }}" type="button">
+                    {{ class_name }}
+                </button>
+            </li>
+            {% endfor %}
+        </ul>
+        
+        <div class="tab-content" id="classTabContent">
+            {% for class_name in classes %}
+            <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ class_name|replace(' ', '_') }}">
+                {% if resources_by_class[class_name]|length > 0 %}
+                <div class="row">
+                    {% for resource in resources_by_class[class_name] %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card glass-card h-100 shadow-sm resource-card">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary"><i class="fas fa-file-pdf"></i> {{ resource.title }}</h5>
+                                <p class="card-text text-muted small">
+                                    <i class="fas fa-book"></i> {{ resource.class_name }}
+                                </p>
+                                <p class="card-text text-muted small">
+                                    <i class="fas fa-calendar"></i> {{ resource.created_at.strftime('%d %B %Y') }}
+                                </p>
+                            </div>
+                            <div class="card-footer bg-light">
+                                <a href="{{ url_for('download_resource', filepath='resources/' + resource.file_filename) }}" class="btn btn-sm btn-primary" download>
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle"></i> No resources available for {{ class_name }} yet.
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<style>
+    .page-banner {
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .page-banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .page-banner-title {
+        position: relative;
+        z-index: 1;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    .page-header {
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .resource-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .resource-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .nav-tabs .nav-link {
+        color: #495057;
+        border: none;
+        border-bottom: 2px solid transparent;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-tabs .nav-link:hover {
+        color: #0d6efd;
+        border-bottom-color: #0d6efd;
+    }
+    
+    .nav-tabs .nav-link.active {
+        color: #0d6efd;
+        background-color: transparent;
+        border-bottom-color: #0d6efd;
+    }
+</style>
+{% endblock %}

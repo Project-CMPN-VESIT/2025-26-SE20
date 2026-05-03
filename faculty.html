@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Faculty - {{ school_info.school_name }}{% endblock %}
+
+{% block content %}
+<!-- Page Banner -->
+{% if banner and banner.background_image %}
+<div class="page-banner" style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');">
+    <div class="page-banner-overlay"></div>
+    <h1 class="page-banner-title">{{ banner.overlay_title or 'Faculty' }}</h1>
+</div>
+{% else %}
+<div class="page-header bg-primary text-white py-5">
+    <div class="container">
+        <h1 class="m-0">Teaching Faculty</h1>
+    </div>
+</div>
+{% endif %}
+
+<!-- Faculty Content -->
+<div class="container py-5">
+    <section>
+        <h2 class="mb-4 text-primary">Our Teaching Staff</h2>
+        
+        {% if faculty %}
+        <div class="row g-4">
+            {% for member in faculty %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card glass-card faculty-card shadow-sm h-100 overflow-hidden">
+                    {% if member.photo_filename %}
+                    <img src="{{ url_for('serve_upload', filepath='staff/' + member.photo_filename) }}" class="card-img-top faculty-photo" alt="{{ member.name }}">
+                    {% else %}
+                    <div class="faculty-photo-placeholder bg-light d-flex align-items-center justify-content-center">
+                        <i class="fas fa-user fa-3x text-muted"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary fw-bold">{{ member.name }}</h5>
+                        <p class="card-text text-muted mb-2">
+                            <i class="fas fa-chalkboard-user"></i> {{ member.standard }}
+                        </p>
+                        {% if member.qualification %}
+                        <p class="card-text small text-secondary">
+                            <i class="fas fa-graduation-cap"></i> {{ member.qualification }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info" role="alert">
+            <i class="fas fa-info-circle"></i> Faculty information is being updated.
+        </div>
+        {% endif %}
+    </section>
+</div>
+
+<style>
+    .page-banner {
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .page-banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .page-banner-title {
+        position: relative;
+        z-index: 1;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    .page-header {
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .faculty-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+    
+    .faculty-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .faculty-photo {
+        height: 280px;
+        object-fit: cover;
+    }
+    
+    .faculty-photo-placeholder {
+        height: 280px;
+        background-color: #f8f9fa;
+    }
+    
+    .faculty-card .card-body {
+        padding: 1.5rem;
+    }
+</style>
+{% endblock %}

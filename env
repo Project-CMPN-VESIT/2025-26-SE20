@@ -1,0 +1,14 @@
+# School Website Configuration
+
+# Flask Environment
+FLASK_ENV=development
+FLASK_DEBUG=True
+
+# Database
+SQLALCHEMY_DATABASE_URI=sqlite:///school.db
+
+# Secret Key for session management
+SECRET_KEY=adarsh-school-secret-key-change-in-production
+
+# Upload settings
+MAX_CONTENT_LENGTH=50000000  # 50MB

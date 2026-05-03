@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Principal's Message - New Adarsh English Medium School{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner" {% if banner and banner.background_image %}style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');"{% endif %}>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h1 class="display-4 fw-bold text-white">Principal's Message</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-3 mb-4 text-center">
+            {% if school_info and school_info.principal_photo %}
+                <img src="{{ url_for('serve_upload', filepath='staff/' + school_info.principal_photo) }}" alt="Principal" class="img-fluid rounded-circle shadow mb-3" style="max-width: 250px;">
+            {% else %}
+                <div class="card shadow border-0 glass-card mb-3">
+                    <div class="card-body p-5">
+                        <i class="fas fa-user-tie fa-5x text-primary"></i>
+                    </div>
+                </div>
+            {% endif %}
+            <h4>{{ school_info.principal_name if school_info and school_info.principal_name else 'Principal Name' }}</h4>
+            <p class="text-muted">Principal</p>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow border-0 glass-card">
+                <div class="card-body p-5">
+                    <h3 class="mb-4">Welcome to New Adarsh English Medium School</h3>
+                    {% if school_info and school_info.principal_message %}
+                        <div class="message-content">{{ school_info.principal_message }}</div>
+                    {% else %}
+                        <p>Dear Parents, Students, and Well-wishers,</p>
+                        <p>It is with great pleasure that I welcome you to New Adarsh English Medium School. We are committed to providing an education that goes beyond academics to nurture well-rounded individuals who are equipped to face the challenges of the modern world.</p>
+                        <p>Our institution believes in the holistic development of every student. We focus not only on academic excellence but also on character development, physical fitness, and personality enhancement.</p>
+                        <p>We have a team of dedicated and experienced educators who are committed to bringing out the best in every student. Our curriculum is designed to encourage critical thinking, creativity, and innovation.</p>
+                        <p>I invite you to be a part of our school community and experience the difference that quality education can make in your child's life.</p>
+                        <p>With warm regards,<br><strong>Principal Name</strong></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

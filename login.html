@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login - New Adarsh English Medium School{% endblock %}
+
+{% block content %}
+<div class="container" style="min-height: calc(100vh - 300px); display: flex; align-items: center;">
+    <div class="row w-100">
+        <div class="col-md-6 mx-auto">
+            <div class="card shadow border-0">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        {% set school_info = get_school_info() %}
+                        {% if school_info and school_info.logo %}
+                            <img src="{{ url_for('serve_upload', filepath='logos/' + school_info.logo) }}" alt="School Logo" style="height: 60px; margin-bottom: 15px;">
+                        {% else %}
+                            <i class="fas fa-lock fa-3x text-primary"></i>
+                        {% endif %}
+                        <h3 class="mt-3">Admin Login</h3>
+                        <p class="text-muted">{{ school_info.school_name if school_info else 'New Adarsh English Medium School' }}</p>
+                    </div>
+                    <form method="POST" action="/admin/login" novalidate>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" required placeholder="Enter your username">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required placeholder="Enter your password">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                            <label class="form-check-label" for="remember">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">Login</button>
+                    </form>
+                    <hr>
+                    <p class="text-center text-muted small">Contact your administrator for login credentials</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

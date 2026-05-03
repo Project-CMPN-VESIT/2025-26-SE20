@@ -1,0 +1,135 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Home Page Sections - Admin Panel{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Home Page Sections</h2>
+    <a href="{{ url_for('admin_banners') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Banners
+    </a>
+</div>
+
+<div class="alert alert-info mb-4">
+    <i class="fas fa-info-circle me-2"></i>
+    <strong>Info:</strong> Edit the various sections displayed on the home page. You can control visibility, order, content, and buttons for each section.
+</div>
+
+<div class="row">
+    {% for section in sections %}
+        <div class="col-md-6 mb-4">
+            <div class="card shadow {% if not section.is_visible %}border-warning{% endif %}">
+                <div class="card-header {% if section.is_visible %}bg-success{% else %}bg-warning{% endif %} text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">{{ section.title }}</h5>
+                        <span class="badge bg-light text-dark">{{ section.section_name }}</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="card-text text-muted">{{ section.description[:100] if section.description else 'No description' }}...</p>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <strong>Order:</strong> {{ section.display_order }}<br>
+                            <strong>Status:</strong> {% if section.is_visible %}<span class="badge bg-success">Visible</span>{% else %}<span class="badge bg-warning">Hidden</span>{% endif %}<br>
+                            {% if section.button_text %}<strong>Button:</strong> {{ section.button_text }}{% endif %}
+                        </small>
+                    </div>
+                    <button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#sectionModal{{ section.section_name }}">
+                        <i class="fas fa-edit me-2"></i>Edit
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div class="modal fade" id="sectionModal{{ section.section_name }}" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit {{ section.title }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form method="POST">
+                        <div class="modal-body">
+                            <input type="hidden" name="section_name" value="{{ section.section_name }}">
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Section Title</label>
+                                    <input type="text" class="form-control" name="title" value="{{ section.title if section else '' }}" placeholder="Section title" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Display Order</label>
+                                    <input type="number" class="form-control" name="display_order" value="{{ section.display_order if section else 0 }}" min="0">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description / Content</label>
+                                <textarea class="form-control" name="description" rows="4" placeholder="Section description or content">{{ section.description if section else '' }}</textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Font Awesome Icon</label>
+                                    <input type="text" class="form-control" name="icon" value="{{ section.icon if section else '' }}" placeholder="e.g., fas fa-book">
+                                    <small class="text-muted">Font Awesome class name</small>
+                                </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Button Text (Optional)</label>
+                                    <input type="text" class="form-control" name="button_text" value="{{ section.button_text if section else '' }}" placeholder="e.g., Learn More">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Button Link (Optional)</label>
+                                    <input type="text" class="form-control" name="button_link" value="{{ section.button_link if section else '' }}" placeholder="e.g., /about">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Section Image (Optional)</label>
+                                {% if section and section.image_filename %}
+                                    <div class="mb-2">
+                                        <small class="text-muted">Current image:</small><br>
+                                        <img src="{{ url_for('serve_upload', filepath='backgrounds/' + section.image_filename) }}" alt="{{ section.title }}" style="max-width: 100%; height: auto; max-height: 150px; border-radius: 5px;">
+                                    </div>
+                                {% endif %}
+                                <input type="file" class="form-control" name="image" accept="image/*">
+                                <small class="text-muted">Leave blank to keep current image</small>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" name="is_visible" id="isVisible{{ section.section_name }}" {% if section.is_visible %}checked{% endif %}>
+                                <label class="form-check-label" for="isVisible{{ section.section_name }}">
+                                    Visible on Home Page
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Save Section</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+// Help with Font Awesome icon selection
+const commonIcons = {
+    'book': 'fas fa-book',
+    'school': 'fas fa-school',
+    'users': 'fas fa-users',
+    'trophy': 'fas fa-trophy',
+    'star': 'fas fa-star',
+    'heart': 'fas fa-heart',
+    'lightbulb': 'fas fa-lightbulb',
+    'rocket': 'fas fa-rocket',
+    'globe': 'fas fa-globe',
+    'graduation-cap': 'fas fa-graduation-cap'
+};
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Vision - New Adarsh English Medium School{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner" {% if banner and banner.background_image %}style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');"{% endif %}>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h1 class="display-4 fw-bold text-white">Our Vision</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow border-0 glass-card">
+                <div class="card-body p-5">
+                    <h2 class="mb-4">Vision Statement</h2>
+                    {% if school_info and school_info.vision %}
+                        {{ school_info.vision }}
+                    {% else %}
+                        <p>To be a leading educational institution that empowers students with knowledge, skills, and values, preparing them to become globally competitive citizens who make a positive impact in the world.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h3 class="mb-4">Our Goals</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-graduation-cap text-primary me-2"></i>Academic Excellence</h5>
+                                <p class="card-text text-muted">Providing world-class education across all disciplines</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-person-hiking text-success me-2"></i>Holistic Development</h5>
+                                <p class="card-text text-muted">Nurturing physical, mental, and emotional growth</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-globe text-info me-2"></i>Global Perspective</h5>
+                                <p class="card-text text-muted">Developing leaders for an interconnected world</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-heart text-danger me-2"></i>Character Building</h5>
+                                <p class="card-text text-muted">Instilling moral values and ethical conduct</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

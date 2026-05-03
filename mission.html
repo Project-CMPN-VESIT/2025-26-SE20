@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Mission - New Adarsh English Medium School{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner" {% if banner and banner.background_image %}style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');"{% endif %}>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h1 class="display-4 fw-bold text-white">Our Mission</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow border-0 glass-card">
+                <div class="card-body p-5">
+                    <h2 class="mb-4">Mission Statement</h2>
+                    {% if school_info and school_info.mission %}
+                        {{ school_info.mission }}
+                    {% else %}
+                        <p>To provide quality education that develops students into responsible, creative, and competent individuals who can contribute positively to society.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <h3 class="mb-4">Our Core Values</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-star text-warning fa-2x"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Excellence</h5>
+                                <p>We strive for excellence in all endeavors</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-handshake text-info fa-2x"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Integrity</h5>
+                                <p>We operate with honesty and integrity</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-users text-success fa-2x"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Community</h5>
+                                <p>We foster a strong community spirit</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-lightbulb text-primary fa-2x"></i>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h5>Innovation</h5>
+                                <p>We embrace innovation and growth</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Activities - {{ school_info.school_name }}{% endblock %}
+
+{% block content %}
+<!-- Page Banner -->
+{% if banner and banner.background_image %}
+<div class="page-banner" style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');">
+    <div class="page-banner-overlay"></div>
+    <h1 class="page-banner-title">{{ banner.overlay_title or 'Activities' }}</h1>
+</div>
+{% else %}
+<div class="page-header bg-primary text-white py-5">
+    <div class="container">
+        <h1 class="m-0">Activities</h1>
+    </div>
+</div>
+{% endif %}
+
+<!-- Activities Content -->
+<div class="container py-5">
+    <section class="mb-5">
+        <h2 class="mb-4 text-primary">School Activities</h2>
+        
+        {% for category, activities in activities_by_category.items() %}
+        <div class="mb-5">
+            <div class="card glass-card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">{{ category }}</h4>
+                </div>
+                <div class="card-body">
+                    {% if activities %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for activity in activities %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ activity.activity_date.strftime('%d %B %Y') }}</strong>
+                                    </td>
+                                    <td>{{ activity.description }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No activities scheduled for this category.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+
+<style>
+    .page-banner {
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .page-banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .page-banner-title {
+        position: relative;
+        z-index: 1;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    .page-header {
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+    }
+</style>
+{% endblock %}

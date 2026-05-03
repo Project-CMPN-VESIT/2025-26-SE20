@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}About School - New Adarsh English Medium School{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<div class="page-banner" {% if banner and banner.background_image %}style="background-image: url('{{ url_for('serve_upload', filepath='backgrounds/' + banner.background_image) }}');"{% endif %}>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h1 class="display-4 fw-bold text-white">About School</h1>
+        <p class="lead text-white">Mission, Vision & Leadership</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Tabs Navigation -->
+    <ul class="nav nav-tabs mb-5" id="aboutTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="mission-tab" data-bs-toggle="tab" data-bs-target="#mission" type="button" role="tab" aria-controls="mission" aria-selected="true">
+                <i class="fas fa-bullseye me-2"></i>Our Mission
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="vision-tab" data-bs-toggle="tab" data-bs-target="#vision" type="button" role="tab" aria-controls="vision" aria-selected="false">
+                <i class="fas fa-eye me-2"></i>Our Vision
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="principal-tab" data-bs-toggle="tab" data-bs-target="#principal" type="button" role="tab" aria-controls="principal" aria-selected="false">
+                <i class="fas fa-user-tie me-2"></i>Principal's Message
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="aboutTabsContent">
+        <!-- Mission Tab -->
+        <div class="tab-pane fade show active" id="mission" role="tabpanel" aria-labelledby="mission-tab">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card glass-card shadow border-0 mb-4">
+                        <div class="card-body p-5">
+                            <h2 class="mb-4"><i class="fas fa-bullseye text-primary me-3"></i>Our Mission</h2>
+                            <div class="mission-content">
+                                {% if school_info and school_info.mission %}
+                                    <p class="lead">{{ school_info.mission }}</p>
+                                {% else %}
+                                    <p class="lead">To provide quality education that develops students into responsible, creative, and competent individuals who can contribute positively to society.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-4 mt-5">Our Core Values</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-star text-warning fa-2x"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Excellence</h5>
+                                    <p class="text-muted">We strive for excellence in all endeavors</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-handshake text-info fa-2x"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Integrity</h5>
+                                    <p class="text-muted">We operate with honesty and integrity</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-users text-success fa-2x"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Collaboration</h5>
+                                    <p class="text-muted">We believe in working together for common goals</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-lightbulb text-danger fa-2x"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Innovation</h5>
+                                    <p class="text-muted">We embrace innovation and creative thinking</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Tab -->
+        <div class="tab-pane fade" id="vision" role="tabpanel" aria-labelledby="vision-tab">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card glass-card shadow border-0 mb-4">
+                        <div class="card-body p-5">
+                            <h2 class="mb-4"><i class="fas fa-eye text-primary me-3"></i>Our Vision</h2>
+                            <div class="vision-content">
+                                {% if school_info and school_info.vision %}
+                                    <p class="lead">{{ school_info.vision }}</p>
+                                {% else %}
+                                    <p class="lead">To be a leading educational institution that empowers students with knowledge, skills, and values, preparing them to become globally competitive citizens who make a positive impact in the world.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-4 mt-5">Our Goals</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card glass-card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-graduation-cap text-primary me-2"></i>Academic Excellence</h5>
+                                    <p class="card-text text-muted">Providing world-class education across all disciplines</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card glass-card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-person-hiking text-success me-2"></i>Holistic Development</h5>
+                                    <p class="card-text text-muted">Nurturing physical, mental, and emotional growth</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card glass-card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-globe text-info me-2"></i>Global Perspective</h5>
+                                    <p class="card-text text-muted">Fostering international awareness and collaboration</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card glass-card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-heart text-danger me-2"></i>Character Building</h5>
+                                    <p class="card-text text-muted">Developing ethical and responsible individuals</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Principal's Message Tab -->
+        <div class="tab-pane fade" id="principal" role="tabpanel" aria-labelledby="principal-tab">
+            <div class="row">
+                <div class="col-md-3 mb-4 text-center">
+                    {% if school_info and school_info.principal_photo %}
+                        <img src="{{ url_for('serve_upload', filepath='staff/' + school_info.principal_photo) }}" alt="Principal" class="img-fluid rounded-circle shadow mb-3" style="max-width: 250px;">
+                    {% else %}
+                        <div class="card shadow border-0 glass-card mb-3">
+                            <div class="card-body p-5">
+                                <i class="fas fa-user-tie fa-5x text-primary"></i>
+                            </div>
+                        </div>
+                    {% endif %}
+                    <h4>{{ school_info.principal_name if school_info and school_info.principal_name else 'Principal Name' }}</h4>
+                    <p class="text-muted">Principal</p>
+                </div>
+                <div class="col-md-9">
+                    <div class="card glass-card shadow border-0">
+                        <div class="card-body p-5">
+                            <h3 class="mb-4"><i class="fas fa-user-tie text-primary me-2"></i>Welcome Message</h3>
+                            {% if school_info and school_info.principal_message %}
+                                <div class="principal-message">{{ school_info.principal_message }}</div>
+                            {% else %}
+                                <p>Dear Parents, Students, and Well-wishers,</p>
+                                <p>It is with great pleasure that I welcome you to New Adarsh English Medium School. We are committed to providing an education that goes beyond academics to nurture well-rounded individuals who are equipped to face the challenges of the modern world.</p>
+                                <p>Our institution believes in the holistic development of every student. We focus not only on academic excellence but also on character development, physical fitness, and personality enhancement.</p>
+                                <p>We have a team of dedicated and experienced educators who are committed to bringing out the best in every student. Our curriculum is designed to encourage critical thinking, creativity, and innovation.</p>
+                                <p>I invite you to be a part of our school community and experience the difference that quality education can make in your child's life.</p>
+                                <p>With warm regards,<br><strong>{{ school_info.principal_name if school_info and school_info.principal_name else 'Principal Name' }}</strong></p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .nav-tabs {
+        border-bottom: 2px solid #0d6efd;
+    }
+
+    .nav-tabs .nav-link {
+        color: #222 !important;
+        border: none;
+        border-bottom: 3px solid transparent;
+        padding: 1rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .nav-tabs .nav-link:hover {
+        color: #f0a500 !important;
+        background-color: transparent;
+    }
+
+    .nav-tabs .nav-link.active {
+        color: #222 !important;
+        background-color: transparent;
+        border-bottom: 3px solid #0d6efd;
+    }
+
+    .mission-content, .vision-content, .principal-message {
+        color: #222 !important;
+    }
+
+    .mission-content p, .vision-content p, .principal-message p {
+        line-height: 1.8;
+        font-size: 1.05rem;
+        color: #222 !important;
+    }
+
+    .mission-content h2, .vision-content h2, .principal-message h2,
+    .mission-content h3, .vision-content h3, .principal-message h3 {
+        color: #222 !important;
+    }
+
+    /* Comprehensive text visibility for About School */
+    .tab-pane .card {
+        background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    .tab-pane .card-body {
+        color: #222 !important;
+    }
+
+    .tab-pane .card-body * {
+        color: #222 !important;
+    }
+
+    .tab-pane h2, .tab-pane h3, .tab-pane h4, .tab-pane h5 {
+        color: #222 !important;
+    }
+
+    .tab-pane p, .tab-pane span, .tab-pane li {
+        color: #222 !important;
+    }
+
+    @media (max-width: 768px) {
+        .nav-tabs .nav-link {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}

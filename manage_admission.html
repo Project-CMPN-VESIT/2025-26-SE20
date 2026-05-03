@@ -1,0 +1,100 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Admission Procedure - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h2 class="mb-4"><i class="fas fa-clipboard-list"></i> Manage Admission Procedure</h2>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <form method="POST" class="needs-validation">
+                <!-- Admission Procedure Section -->
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> Admission Procedure</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="procedure_text" class="form-label">Procedure Text *</label>
+                            <textarea class="form-control" name="procedure_text" id="procedure_text" rows="6" placeholder="Enter admission procedure details..." required>{{ admission_info.procedure_text or '' }}</textarea>
+                            <small class="text-muted">Include step-by-step admission process details</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Required Section -->
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-file-alt"></i> Documents Required</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="documents_required" class="form-label">Documents List *</label>
+                            <textarea class="form-control" name="documents_required" id="documents_required" rows="6" placeholder="Enter each document on a new line&#10;Example:&#10;Birth Certificate&#10;Address Proof&#10;School Transfer Certificate" required>{{ documents_text or '' }}</textarea>
+                            <small class="text-muted">Enter each document on a new line</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fee Structure Section -->
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-money-bill-wave"></i> Fee Structure</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="fee_structure" class="form-label">Fee Structure Text *</label>
+                            <textarea class="form-control" name="fee_structure" id="fee_structure" rows="6" placeholder="Enter fee structure details..." required>{{ admission_info.fee_structure or '' }}</textarea>
+                            <small class="text-muted">Include class-wise fee structure or general fee information</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="d-flex gap-2 mb-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-save"></i> Save Admission Information
+                    </button>
+                    <a href="/admin/dashboard" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 8px;
+    }
+    
+    .card-header {
+        border-radius: 8px 8px 0 0;
+        padding: 1rem;
+        font-weight: 600;
+    }
+    
+    textarea.form-control {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        resize: vertical;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+<script>
+// Auto-save functionality (optional)
+const form = document.querySelector('form');
+if (form) {
+    form.addEventListener('input', function() {
+        // Could add auto-save here if needed
+    });
+}
+</script>
+{% endblock %}
